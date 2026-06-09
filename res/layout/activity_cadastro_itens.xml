@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="20dp"
+        android:gravity="center_vertical"
+        android:elevation="4dp"
+        android:background="#FFFFFF">
+
+        <ImageView
+            android:id="@+id/btnVoltarCadastro"
+            android:layout_width="60dp"
+            android:layout_height="50dp"
+            android:clickable="true"
+            android:contentDescription="Botão voltar"
+            app:srcCompat="@drawable/outline_arrow_circle_left_24"
+            app:tint="#333333" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="Nova Fantasia"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#000000" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardPickImage"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="#E0E0E0"
+                android:layout_gravity="center"
+                android:layout_marginBottom="24dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/imgFantasiaPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Foto do item"
+                    android:padding="24dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_estoque"
+                    app:tint="#757575" />
+            </androidx.cardview.widget.CardView>
+
+            <EditText
+                android:id="@+id/editNomeFantasia"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Nome da Fantasia"
+                android:inputType="textCapWords"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp"/>
+
+            <EditText
+                android:id="@+id/editTamanho"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Tamanho (Ex: P, M, G, 42)"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <EditText
+                    android:id="@+id/editPrecoVarejo"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="55dp"
+                    android:hint="Preço Varejo"
+                    android:inputType="numberDecimal"
+                    android:background="@drawable/bg_input"
+                    android:padding="12dp"
+                    android:layout_marginEnd="8dp"/>
+
+                <EditText
+                    android:id="@+id/editPrecoAtacado"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="55dp"
+                    android:hint="Preço Atacado"
+                    android:inputType="numberDecimal"
+                    android:background="@drawable/bg_input"
+                    android:padding="12dp"/>
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/editQtdAtacado"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Qtd mínima para Atacado"
+                android:inputType="number"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"/>
+
+            <EditText
+                android:id="@+id/editTema"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Tema/Tag (Ex: Super-herói, Disney)"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:layout_marginBottom="32dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gênero da Fantasia:"
+                android:textColor="#555555"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"/>
+
+            <RadioGroup
+                android:id="@+id/rgGenero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="24dp">
+
+                <RadioButton
+                    android:id="@+id/rbFeminino"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Feminino"
+                    android:checked="true"/>
+
+                <RadioButton
+                    android:id="@+id/rbMasculino"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Masculino"
+                    android:layout_marginStart="16dp"/>
+
+                <RadioButton
+                    android:id="@+id/rbUnissex"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Unissex"
+                    android:layout_marginStart="16dp"/>
+            </RadioGroup>
+            <Button
+                android:id="@+id/btnSalvarFantasia"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:backgroundTint="#4CAF50"
+                android:text="Salvar no Estoque"
+                android:textSize="16sp"
+                app:cornerRadius="8dp" />
+
+            <Button
+                android:id="@+id/btnExcluirFantasia"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#851E1E"
+                android:text="Excluir Fantasia"
+                android:textColor="#D5BBB9"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:cornerRadius="8dp" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
